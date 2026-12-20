@@ -1,9 +1,14 @@
-const CACHE_NAME = "mi-carta-v1";
+const CACHE_NAME = "mi-carta-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./icon.svg"
+  "./icon.svg",
+  "./icon-180.png",
+  "./recuerdo-1.jpeg",
+  "./recuerdo-2.jpeg",
+  "./recuerdo-3.jpeg",
+  "./recuerdo-4.jpeg"
 ];
 
 self.addEventListener("install", event => {

@@ -193,6 +193,43 @@
       pointer-events: none;
       animation: floatPetal 2.4s ease-out forwards;
     }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .memory-grid figure {
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid rgba(234, 223, 214, 0.95);
+      border-radius: 16px;
+      background: #fbf7f2;
+      box-shadow: 0 10px 28px -18px rgba(92, 54, 63, 0.38);
+    }
+
+    .memory-grid img {
+      width: 100%;
+      height: 240px;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .memory-grid figure:hover img {
+      transform: scale(1.025);
+    }
+
+    @media (max-width: 640px) {
+      .memory-grid {
+        gap: 8px;
+      }
+
+      .memory-grid img {
+        height: 190px;
+      }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-[#f5e6e8] selection:text-[#822c3b]">
@@ -360,6 +397,32 @@
         <div id="messagesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
       </section>
 
+      <!-- Recuerdos -->
+      <section class="mt-10 pt-8 border-t border-[#eadfd6]" aria-label="Nuestros recuerdos">
+        <div class="text-center max-w-lg mx-auto mb-6">
+          <p class="text-xs uppercase tracking-[0.18em] text-[#9f3a4b] font-semibold mb-1.5">
+            Algunos recuerdos
+          </p>
+          <p class="text-sm text-[#6e5c60]">
+            Momentos sencillos que guardo con mucho cariño.
+          </p>
+        </div>
+        <div class="memory-grid">
+          <figure>
+            <img src="./recuerdo-1.jpeg" alt="Recuerdo juntos: reflejo en un espejo" loading="lazy" />
+          </figure>
+          <figure>
+            <img src="./recuerdo-2.jpeg" alt="Recuerdo juntos: una tarde juntos" loading="lazy" />
+          </figure>
+          <figure>
+            <img src="./recuerdo-3.jpeg" alt="Recuerdo juntos: una salida especial" loading="lazy" />
+          </figure>
+          <figure>
+            <img src="./recuerdo-4.jpeg" alt="Recuerdo juntos: caminando de la mano" loading="lazy" />
+          </figure>
+        </div>
+      </section>
+
       <!-- Wax Seal / Final Letter Section -->
       <section class="mt-10 pt-8 border-t border-[#eadfd6] text-center relative" id="sealSection">
         <div id="sealPromptBox" class="space-y-4">
@@ -395,6 +458,10 @@
 
           <p id="letterBodyDisplay" class="font-serif-editorial text-xl sm:text-2xl leading-relaxed text-[#2c2123] italic">
             Sé que los hechos valen mil veces más que cualquier promesa escrita. No te pido que olvides de golpe, sino que me dejes demostrarte cada día que tu paz, tu risa y tu corazón son mi prioridad.
+          </p>
+
+          <p class="mt-5 font-serif-editorial text-lg sm:text-xl leading-relaxed text-[#6e5c60] italic border-l-2 border-[#d9c3b8] pl-4">
+            Esta carta no busca una respuesta inmediata. Solo quiero que sepas cuánto significas para mí.
           </p>
 
           <div id="letterEditWrap" class="hidden mt-3 space-y-3">
@@ -1048,6 +1115,8 @@
           '',
           'Lo que quiero que sepas:',
           ...state.messages.map(m => `• ${m.label}: «${m.text}»`),
+          '',
+          'Esta carta no busca una respuesta inmediata. Solo quiero que sepas cuánto significas para mí.',
           '',
           state.letterBody,
           state.signature
